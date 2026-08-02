@@ -92,16 +92,24 @@
     </div>
 
     <script>
-        // При открытии сайта сразу шлем сигнал серверу
-        fetch('/api/visit', { method: 'POST' });
+        // Извлекаем имя из адресной строки (например, ?name=Маша)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('name') || 'Гость';
+
+        // Передаем имя серверу при открытии
+        fetch('/api/visit', { 
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: guestName })
+        });
 
         function sendAnswer(status) {
             fetch('/api/answer', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ answer: status })
+                body: JSON.stringify({ name: guestName, answer: status })
             }).then(() => {
-                document.getElementById('invite-card').style.display = 'none';
+                document.getElementById('invite-card').style.style.display = 'none';
                 document.getElementById('success-card').style.display = 'block';
             });
         }

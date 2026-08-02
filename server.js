@@ -38,16 +38,20 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// Роут для фиксации открытия
 app.post('/api/visit', (req, res) => {
-    sendTelegramNotification('🔔 Внимание! Она открыла ссылку-приглашение!');
+    const { name } = req.body;
+    sendTelegramNotification(`🔔 Внимание! ${name} открыл(а) ссылку-приглашение!`);
     res.sendStatus(200);
 });
 
+// Роут для фиксации кнопки
 app.post('/api/answer', (req, res) => {
-    const { answer } = req.body;
-    sendTelegramNotification(`💌 Получен ответ на приглашение: "${answer}"`);
+    const { name, answer } = req.body;
+    sendTelegramNotification(`💌 ${name} ответил(а) на приглашение: "${answer}"`);
     res.sendStatus(200);
 });
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
