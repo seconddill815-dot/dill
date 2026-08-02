@@ -18,6 +18,7 @@
             align-items: center;
             min-height: 100vh;
             overflow: hidden;
+            position: relative;
         }
         .container {
             max-width: 440px;
@@ -71,6 +72,29 @@
         }
         .hidden { display: none !important; }
 
+        .music-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ffb3b3;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(255, 179, 179, 0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .music-toggle:hover {
+            transform: scale(1.05);
+            background: #fff5f5;
+        }
+
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-10px); }
@@ -78,6 +102,9 @@
     </style>
 </head>
 <body>
+
+    <audio id="bg-music" src="https://shatki.ru" loop></audio>
+    <div class="music-toggle hidden" id="music-btn" onclick="toggleMusic()">🔊</div>
 
     <!-- ШАГ 1 -->
     <div class="container" id="step-1">
@@ -139,6 +166,7 @@
         let selectedFoodType = '';
         let chosenDate = '';
         let chosenTime = '';
+        let isPlaying = false;
 
         if (guestName) {
             document.getElementById('welcome-title').innerText = `${guestName}, привет! ✨`;
@@ -153,6 +181,31 @@
         function goStep(step) {
             document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
             document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            if (step === 2) {
+                const music = document.getElementById('bg-music');
+                const musicBtn = document.getElementById('music-btn');
+                
+                musicBtn.classList.remove('hidden');
+                music.play()
+                    .then(() => { isPlaying = true; })
+                    .catch(err => console.log("Браузер заблокировал звук:", err));
+            }
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-btn');
+            
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = '🔇';
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.innerText = '🔊';
+                isPlaying = true;
+            }
         }
 
         function saveDateTime() {
