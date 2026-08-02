@@ -3,115 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Особое приглашение</title>
+    <title>Приглашение для тебя</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 100%);
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcf9f5;
+            color: #2c2c2c;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            color: #4a4a4a;
+            overflow-x: hidden;
+            position: relative;
         }
-        .card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(223, 116, 143, 0.2);
-            text-align: center;
-            max-width: 400px;
+        /* Декоративные размытые круги в стиле минимализма */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.6;
+        }
+        body::before {
+            width: 300px;
+            height: 300px;
+            background: #f3dcd4;
+            top: -50px;
+            left: -50px;
+        }
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: #e6e1da;
+            bottom: -100px;
+            right: -100px;
+        }
+        .container {
+            max-width: 460px;
             width: 90%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 50px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(142, 132, 124, 0.08);
+            text-align: center;
+            z-index: 2;
+            animation: fadeInPage 1.2s ease-out;
+        }
+        .heart-icon {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #bc9c82;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: heartbeat 2s infinite ease-in-out;
         }
         h1 {
-            color: #ff4d79;
-            font-size: 28px;
-            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8c827a;
+            margin-bottom: 30px;
         }
         p {
             font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            font-weight: 300;
         }
         .btn-group {
             display: flex;
+            flex-direction: column;
             gap: 15px;
-            justify-content: center;
         }
         button {
-            padding: 12px 28px;
-            font-size: 16px;
+            width: 100%;
+            padding: 16px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             border: none;
-            border-radius: 50px;
+            border-radius: 15px;
             cursor: pointer;
-            transition: transform 0.2s, background 0.2s;
-            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .btn-yes {
-            background: #ff4d79;
+            background: #bc9c82;
             color: white;
+            box-shadow: 0 8px 20px rgba(188, 156, 130, 0.25);
         }
         .btn-yes:hover {
-            background: #e03560;
-            transform: scale(1.05);
+            background: #a6856b;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(188, 156, 130, 0.35);
         }
         .btn-no {
-            background: #f0f0f0;
-            color: #888;
+            background: transparent;
+            color: #8c827a;
+            border: 1px solid #e0d9d3;
         }
         .btn-no:hover {
-            background: #e0e0e0;
+            background: rgba(240, 234, 228, 0.5);
+            color: #5c544e;
         }
-        .success-message {
+        .success-card {
             display: none;
-            font-size: 18px;
-            color: #2ecc71;
-            font-weight: bold;
-            animation: fadeIn 0.5s ease-in;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; } to { opacity: 1; }
+        .success-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #bc9c82;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
         }
     </style>
 </head>
 <body>
 
-    <div class="card" id="invite-card">
-        <h1>Привет! ❤️</h1>
-        <p>У меня есть отличная идея для совместного вечера. Проведём это время вместе? <br><br>Обещаю вкусный ужин и классную атмосферу ✨</p>
+    <div class="container" id="invite-card">
+        <div class="heart-icon">✦</div>
+        <div class="subtitle" id="guest-welcome">Особое послание</div>
+        <h1 id="title-text">Привет!</h1>
+        <p>Есть вечера, которые хочется поставить на паузу и запомнить надолго. Я бы очень хотел провести один из таких вечеров вместе с тобой. <br><br>Позволишь украсть тебя на небольшое свидание? ✨</p>
         <div class="btn-group">
-            <button class="btn-yes" onclick="sendAnswer('Да, с удовольствием!')">Да!</button>
-            <button class="btn-no" onclick="sendAnswer('К сожалению, нет')">В другой раз</button>
+            <button class="btn-yes" onclick="sendAnswer('Да, согласна!')">Да, с удовольствием</button>
+            <button class="btn-no" onclick="sendAnswer('Отклонила приглашение')">Я подумаю</button>
         </div>
     </div>
 
-    <div class="card success-message" id="success-card">
-        Ура! Твой ответ отправлен 🥰
+    <div class="container success-card" id="success-card">
+        <div class="heart-icon" style="animation: none; color: #bc9c82;">𓍢ִ໋🌷͙֒</div>
+        <h2>Прекрасно!</h2>
+        <p style="margin-bottom: 0;">Твой ответ бережно доставлен. Скоро я свяжусь с тобой, чтобы обо всем договориться ✨</p>
     </div>
 
     <script>
-        // Извлекаем имя из адресной строки (например, ?name=Маша)
         const urlParams = new URLSearchParams(window.location.search);
-        const guestName = urlParams.get('name') || 'Гость';
+        const guestName = urlParams.get('name') || '';
 
-        // Передаем имя серверу при открытии
+        // Персонализируем текст, если имя передано
+        if (guestName) {
+            document.getElementById('guest-welcome').innerText = `Специально для тебя, ${guestName}`;
+            document.getElementById('title-text').innerText = `${guestName}, привет!`;
+        }
+
+        // Логика отправки визита на ваш сервер Render
         fetch('/api/visit', { 
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: guestName })
-        });
+            body: JSON.stringify({ name: guestName || 'Кто-то' })
+        }).catch(err => console.error(err));
 
         function sendAnswer(status) {
             fetch('/api/answer', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: guestName, answer: status })
+                body: JSON.stringify({ name: guestName || 'Кто-то', answer: status })
             }).then(() => {
-                document.getElementById('invite-card').style.style.display = 'none';
+                document.getElementById('invite-card').style.display = 'none';
                 document.getElementById('success-card').style.display = 'block';
-            });
+            }).catch(err => console.error(err));
         }
     </script>
 </body>
