@@ -30,12 +30,11 @@
             text-align: center;
             z-index: 10;
         }
-        .cat-gif {
-            width: 170px;
-            height: 170px;
-            object-fit: contain;
+        .big-emoji {
+            font-size: 80px;
             margin-bottom: 20px;
-            border-radius: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite ease-in-out;
         }
         h1 { font-size: 22px; color: #ff6b6b; margin-bottom: 15px; }
         p { font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
@@ -71,13 +70,18 @@
             border-radius: 15px; font-size: 14px; margin-top: 10px; outline: none;
         }
         .hidden { display: none !important; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
     </style>
 </head>
 <body>
 
     <!-- ШАГ 1 -->
     <div class="container" id="step-1">
-        <img class="cat-gif" src="https://postimg.co" alt="Cat">
+        <div class="big-emoji">🐈🐾</div>
         <h1 id="welcome-title">Привет! ✨</h1>
         <p>Я официально приглашаю тебя на свидание! Сходим развеяться и круто провести время? 🥰</p>
         <div class="btn-group">
@@ -88,7 +92,7 @@
 
     <!-- ШАГ 2 -->
     <div class="container hidden" id="step-2">
-        <img class="cat-gif" src="https://postimg.co" alt="Cat Date">
+        <div class="big-emoji">📅🐱</div>
         <h1>Супер! Выбираем время 📅</h1>
         <p>Когда тебе будет максимально удобно встретиться?</p>
         <div class="datetime-group">
@@ -100,7 +104,7 @@
 
     <!-- ШАГ 3 -->
     <div class="container hidden" id="step-3">
-        <img class="cat-gif" src="https://postimg.co" alt="Cat Food">
+        <div class="big-emoji">🍕🐈‍⬛</div>
         <h1>И самое вкусное... 🍕</h1>
         <p>Что мы будем кушать или куда заглянем?</p>
         <div class="food-options">
@@ -123,7 +127,7 @@
 
     <!-- ШАГ 4 -->
     <div class="container hidden" id="step-4">
-        <img class="cat-gif" src="https://postimg.co" alt="Cat Happy">
+        <div class="big-emoji">😻❤️🎉</div>
         <h1>Всё сохранено! 📝</h1>
         <p>Твои пожелания бережно доставлены. Скоро я свяжусь с тобой, чтобы подтвердить детали встречи! 𓍢ִ໋🌷͙֒</p>
     </div>
