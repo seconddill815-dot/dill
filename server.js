@@ -1,11 +1,12 @@
 const express = require('express');
 const path = require('path');
-const https = require('https'); // Используем стандартный модуль вместо fetch
+const https = require('https');
 const app = express();
 
 app.use(express.json());
 app.use(express.static(__dirname));
 
+// Ваши точные данные Telegram
 const TELEGRAM_TOKEN = '8818740837:AAHbqtAxkiaNWBvp96EpRQh4EIWCrRyvIWA'; 
 const USER_ID = '606514748';
 
@@ -18,12 +19,17 @@ function sendTelegramNotification(text) {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Content-Length': payload.length
+            'Content-Length': Buffer.byteLength(payload)
         }
     };
 
-    const req = https.request(options, (res) => {});
-    req.on('error', (err) => console.error('Ошибка ТГ:', err));
+    const req = https.request(options, (res) => {
+        res.on('data', (d) => {
+            console.log('Ответ от TG:', d.toString());
+        });
+    });
+    
+    req.on('error', (err) => console.error('Ошибка отправки в ТГ:', err));
     req.write(payload);
     req.end();
 }
