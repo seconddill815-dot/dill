@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static(__dirname));
 
-// Ваши точные данные Telegram
+// Вшитые данные вашего Telegram-бота
 const TELEGRAM_TOKEN = '8818740837:AAHbqtAxkiaNWBvp96EpRQh4EIWCrRyvIWA'; 
 const USER_ID = '606514748';
 
@@ -38,20 +38,17 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// Роут для фиксации открытия
 app.post('/api/visit', (req, res) => {
     const { name } = req.body;
     sendTelegramNotification(`🔔 Внимание! ${name} открыл(а) ссылку-приглашение!`);
     res.sendStatus(200);
 });
 
-// Роут для фиксации кнопки
 app.post('/api/answer', (req, res) => {
     const { name, answer } = req.body;
-    sendTelegramNotification(`💌 ${name} ответил(а) на приглашение: "${answer}"`);
+    sendTelegramNotification(`💌 ${name} ответил(а) на приглашение:\n${answer}`);
     res.sendStatus(200);
 });
-
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));

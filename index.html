@@ -50,7 +50,6 @@
         .btn-yes:hover { background: #ff5252; transform: scale(1.02); }
         .btn-no { background: #e0e0e0; color: #757575; z-index: 100; }
         
-        /* Стили ввода даты/времени */
         .datetime-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
         input[type="date"], input[type="time"] {
             padding: 12px; font-family: 'Comfortaa', cursive; border: 2px solid #ffe3e3;
@@ -58,7 +57,6 @@
         }
         input:focus { border-color: #ff6b6b; }
 
-        /* Стили выбора еды */
         .food-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .food-card {
             border: 2px solid #ffe3e3; padding: 12px; border-radius: 20px; cursor: pointer;
@@ -68,7 +66,6 @@
         .food-emoji { font-size: 26px; margin-bottom: 5px; }
         .food-title { font-size: 13px; font-weight: bold; }
         
-        /* Свой вариант ввода */
         .custom-food-input {
             width: 100%; padding: 12px; font-family: 'Comfortaa', cursive; border: 2px solid #ffe3e3;
             border-radius: 15px; font-size: 14px; margin-top: 10px; outline: none;
@@ -78,7 +75,7 @@
 </head>
 <body>
 
-    <!-- ШАГ 1: Приглашение и кнопка "Нет" -->
+    <!-- ШАГ 1 -->
     <div class="container" id="step-1">
         <img class="cat-gif" src="https://giphy.com" alt="Cat">
         <h1 id="welcome-title">Привет! ✨</h1>
@@ -89,7 +86,7 @@
         </div>
     </div>
 
-    <!-- ШАГ 2: Выбор даты и времени -->
+    <!-- ШАГ 2 -->
     <div class="container hidden" id="step-2">
         <img class="cat-gif" src="https://giphy.com" alt="Cat Date">
         <h1>Супер! Выбираем время 📅</h1>
@@ -101,7 +98,7 @@
         <button class="btn-yes" onclick="saveDateTime()">Далее ✨</button>
     </div>
 
-    <!-- ШАГ 3: Выбор кухни / Свой вариант -->
+    <!-- ШАГ 3 -->
     <div class="container hidden" id="step-3">
         <img class="cat-gif" src="https://giphy.com" alt="Cat Food">
         <h1>И самое вкусное... 🍕</h1>
@@ -124,7 +121,7 @@
         <button class="btn-yes" style="margin-top: 15px;" onclick="finalizeOrder()">Готово! 🥰</button>
     </div>
 
-    <!-- ШАГ 4: Финал -->
+    <!-- ШАГ 4 -->
     <div class="container hidden" id="step-4">
         <img class="cat-gif" src="https://giphy.com" alt="Cat Happy">
         <h1>Всё сохранено! 📝</h1>
@@ -143,7 +140,6 @@
             document.getElementById('welcome-title').innerText = `${guestName}, привет! ✨`;
         }
 
-        // Логика отправки сигнала об открытии ссылки
         fetch('/api/visit', { 
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -160,7 +156,7 @@
             const timeInput = document.getElementById('visit-time').value;
             
             if (!dateInput || !timeInput) {
-                alert('Пожалуйста, выбери дату и время чаепития/встречи! 🐾');
+                alert('Пожалуйста, выбери дату и время встречи! 🐾');
                 return;
             }
             chosenDate = dateInput;
@@ -200,7 +196,6 @@
 
             goStep(4);
 
-            // Отправляем собранные данные (Дата, Время, Выбор еды) вашему боту в ТГ
             fetch('/api/answer', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -214,3 +209,11 @@
         function runAway() {
             const btn = document.getElementById('run-btn');
             let randomX = Math.floor(Math.random() * (window.innerWidth - btn.offsetWidth - 40)) + 20;
+            let randomY = Math.floor(Math.random() * (window.innerHeight - btn.offsetHeight - 40)) + 20;
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+    </script>
+</body>
+</html>
