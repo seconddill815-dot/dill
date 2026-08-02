@@ -86,7 +86,7 @@
         <p>Я официально приглашаю тебя на свидание! Сходим развеяться и круто провести время? 🥰</p>
         <div class="btn-group">
             <button class="btn-yes" onclick="goStep(2)">Да!</button>
-            <button class="btn-no" id="run-btn" onmouseover="runAway()" onclick="runAway()">Нет</button>
+            <button class="btn-no" id="run-btn" onmouseover="runAway(event)" onclick="runAway(event)" ontouchstart="runAway(event)">Нет</button>
         </div>
     </div>
 
@@ -210,10 +210,17 @@
             }).catch(err => console.error(err));
         }
 
-        function runAway() {
+        function runAway(event) {
+            // Предотвращаем стандартное действие клика / тача, чтобы не нажать кнопку
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
             const btn = document.getElementById('run-btn');
             let randomX = Math.floor(Math.random() * (window.innerWidth - btn.offsetWidth - 40)) + 20;
             let randomY = Math.floor(Math.random() * (window.innerHeight - btn.offsetHeight - 40)) + 20;
+            
             btn.style.position = 'fixed';
             btn.style.left = randomX + 'px';
             btn.style.top = randomY + 'px';
