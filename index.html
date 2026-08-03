@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Особое приглашение ✨</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Особое приглашение ✨</title>
+    <link rel="preconnect" href="https://googleapis.com"><link rel="preconnect" href="https://gstatic.com" crossorigin><link href="https://googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://jsdelivr.net"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,33 +53,23 @@
     <div class="envelope-wrapper" id="envelope-screen">
         <div class="envelope" id="main-envelope" onclick="openEnvelope()">
             <div class="wax-seal">❤️</div>
-            <div class="letter-preview">
-                <p style="font-size: 14px; font-weight: bold; color: #ff6b6b; text-align: center;" id="envelope-text">Тебе письмо... ✨</p>
-            </div>
+            <div class="letter-preview"><p style="font-size: 14px; font-weight: bold; color: #ff6b6b; text-align: center;" id="envelope-text">Тебе письмо... ✨</p></div>
         </div>
     </div>
     <div class="container" id="step-1">
-        <div class="big-emoji">🐈🐾</div>
-        <h1 id="welcome-title">Привет! ✨</h1>
-        <p>Я официально приглашаю тебя на свидание! Сходим развеяться и круто провести время? 🥰</p>
+        <div class="big-emoji">🐈🐾</div><h1 id="welcome-title">Привет! ✨</h1><p>Я официально приглашаю тебя на свидание! Сходим развеяться и круто провести время? 🥰</p>
         <div class="btn-group">
             <button class="btn-yes" onclick="goStep(2)">Да!</button>
             <button class="btn-no" id="run-btn" onmouseover="runAway(event)" onclick="runAway(event)" ontouchstart="runAway(event)">Нет</button>
         </div>
     </div>
     <div class="container hidden" id="step-2">
-        <div class="big-emoji">📅🐱</div>
-        <h1>Супер! Выбираем время 📅</h1>
-        <p>Когда тебе будет максимально удобно встретиться?</p>
-        <div class="datetime-group">
-            <input type="date" id="visit-date" required>
-            <input type="time" id="visit-time" required>
-        </div>
+        <div class="big-emoji">📅🐱</div><h1>Супер! Выбираем время 📅</h1><p>Когда тебе будет максимально удобно встретиться?</p>
+        <div class="datetime-group"><input type="date" id="visit-date" required><input type="time" id="visit-time" required></div>
         <button class="btn-yes" onclick="saveDateTime()">Далее ✨</button>
     </div>
     <div class="container hidden" id="step-3">
-        <div class="big-emoji">🎁🐈‍⬛</div>
-        <h1>Пара деталей... ✨</h1>
+        <div class="big-emoji">🎁🐈‍⬛</div><h1>Пара деталей... ✨</h1>
         <h2>What to eat? 🍕</h2>
         <div class="options-grid">
             <div class="card-item food-card" onclick="selectFood(this, 'Суши / Роллы 🍣')"><div class="hint-text">Палочки уже наготове! 🥢</div><div class="item-emoji">🍣</div><div class="item-title">Суши</div></div>
@@ -116,9 +102,7 @@
         <button class="btn-yes" style="margin-top: 30px;" onclick="finalizeOrder()">Готово! 🥰</button>
     </div>
     <div class="container" id="step-4" style="display:none;">
-        <div class="big-emoji">😻❤️🎉</div>
-        <h1>Всё сохранено! 📝</h1>
-        <p>Твои пожелания бережно доставлены. Выбери любое идеальное место на Яндекс.Картах, а я подстроюсь! ✨</p>
+        <div class="big-emoji">😻❤️🎉</div><h1>Всё сохранено! 📝</h1><p>Твои пожелания бережно доставлены. Выбери любое место на Яндекс.Картах, а я подстроюсь! ✨</p>
         <a href="https://yandex.ru" target="_blank" class="btn-map">📍 Выбрать место встречи</a>
     </div>
     <script>
