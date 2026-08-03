@@ -4,45 +4,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Особое приглашение ✨</title>
-    <script src="https://jsdelivr.net"></script>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #fff2f2 0%, #ffe3e3 100%); color: #4a4a4a; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-y: auto; padding: 20px 0; position: relative; }
-        .container { max-width: 440px; width: 90%; background: rgba(255, 255, 255, 0.95); border: 2px solid #ffb3b3; padding: 35px 25px; border-radius: 30px; box-shadow: 0 15px 30px rgba(255, 179, 179, 0.3); text-align: center; z-index: 10; margin: auto; transition: all 0.5s ease; opacity: 0; transform: scale(0.9); pointer-events: none; }
-        .container.active { opacity: 1; transform: scale(1); pointer-events: auto; }
-        .big-emoji { font-size: 70px; margin-bottom: 15px; display: inline-block; animation: bounce 2s infinite ease-in-out; }
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #fff2f2 0%, #ffe3e3 100%);
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            max-width: 440px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #ffb3b3;
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(255, 179, 179, 0.3);
+            text-align: center;
+            z-index: 10;
+        }
+        .big-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite ease-in-out;
+        }
         h1 { font-size: 22px; color: #ff6b6b; margin-bottom: 15px; }
-        h2 { font-size: 16px; color: #ff6b6b; margin: 25px 0 10px 0; text-align: left; font-weight: bold; border-bottom: 1px dashed #ffcbd5; padding-bottom: 5px; }
         p { font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
-        .btn-group { display: flex; gap: 15px; justify-content: center; align-items: center; min-height: 60px; }
-        button { padding: 14px 28px; font-family: inherit; font-size: 15px; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; }
-        .btn-yes { background: #ff6b6b; color: white; width: 100%; box-shadow: 0 0 10px rgba(255,107,107,0.2); }
-        .btn-yes:hover { background: #ff5252; transform: scale(1.03); box-shadow: 0 0 20px rgba(255, 82, 82, 0.6); }
+        .btn-group {
+            display: flex; gap: 15px; justify-content: center; align-items: center; min-height: 60px;
+        }
+        button {
+            padding: 14px 28px; font-family: 'Comfortaa', cursive; font-size: 15px; font-weight: bold;
+            border: none; border-radius: 50px; cursor: pointer; transition: transform 0.1s, background 0.2s;
+        }
+        .btn-yes { background: #ff6b6b; color: white; box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3); width: 100%; }
+        .btn-yes:hover { background: #ff5252; transform: scale(1.02); }
         .btn-no { background: #e0e0e0; color: #757575; z-index: 100; }
+        
         .datetime-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
-        input[type="date"], input[type="time"], input[type="text"] { padding: 12px; font-family: inherit; border: 2px solid #ffe3e3; border-radius: 15px; font-size: 15px; text-align: center; color: #4a4a4a; outline: none; width: 100%; margin-top: 5px; }
+        input[type="date"], input[type="time"] {
+            padding: 12px; font-family: 'Comfortaa', cursive; border: 2px solid #ffe3e3;
+            border-radius: 15px; font-size: 16px; text-align: center; color: #4a4a4a; outline: none;
+        }
         input:focus { border-color: #ff6b6b; }
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-        .card-item { border: 2px solid #ffe3e3; padding: 12px; border-radius: 20px; cursor: pointer; transition: all 0.2s; background: white; text-align: center; position: relative; }
-        .card-item:hover, .card-item.selected { border-color: #ff6b6b; background: #fff5f5; transform: translateY(-2px); }
-        .item-emoji { font-size: 24px; margin-bottom: 3px; }
-        .item-title { font-size: 12px; font-weight: bold; }
-        .hint-text { position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%) translateY(5px); background: #ff6b6b; color: white; font-size: 11px; padding: 6px 10px; border-radius: 10px; width: max-content; max-width: 180px; box-shadow: 0 4px 10px rgba(255,107,107,0.2); pointer-events: none; opacity: 0; transition: all 0.3s ease; z-index: 500; line-height: 1.3; }
-        .hint-text::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #ff6b6b; }
-        .card-item:hover .hint-text { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .food-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .food-card {
+            border: 2px solid #ffe3e3; padding: 12px; border-radius: 20px; cursor: pointer;
+            transition: all 0.2s; background: white;
+        }
+        .food-card:hover, .food-card.selected { border-color: #ff6b6b; background: #fff5f5; transform: translateY(-2px); }
+        .food-emoji { font-size: 26px; margin-bottom: 5px; }
+        .food-title { font-size: 13px; font-weight: bold; }
+        
+        .custom-food-input {
+            width: 100%; padding: 12px; font-family: 'Comfortaa', cursive; border: 2px solid #ffe3e3;
+            border-radius: 15px; font-size: 14px; margin-top: 10px; outline: none;
+        }
         .hidden { display: none !important; }
-        .music-toggle { position: absolute; top: 20px; right: 20px; width: 45px; height: 45px; background: rgba(255, 255, 255, 0.8); border: 2px solid #ffb3b3; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; z-index: 100; box-shadow: 0 4px 10px rgba(255, 179, 179, 0.2); transition: transform 0.2s; }
-        .heart-fall { position: fixed; top: -20px; font-size: 20px; color: rgba(255, 107, 107, 0.4); pointer-events: none; z-index: 1; animation: fall linear forwards; }
-        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .btn-map { background: #ffeba0; color: #4a4a4a; border: 2px solid #ffd43b; margin-top: 20px; display: inline-block; text-decoration: none; padding: 14px 28px; border-radius: 50px; font-weight: bold; font-size: 15px; transition: all 0.3s; width: 100%; text-align: center; }
-        .btn-map:hover { background: #ffd43b; transform: scale(1.02); }
+
+        .music-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ffb3b3;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(255, 179, 179, 0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .music-toggle:hover {
+            transform: scale(1.05);
+            background: #fff5f5;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
     </style>
 </head>
 <body>
-    <audio id="bg-music" src="https://shatki.ru" loop></audio>
+
+    <audio id="bg-music" src="music.mp3" loop></audio>
     <div class="music-toggle hidden" id="music-btn" onclick="toggleMusic()">🔊</div>
-    <div class="container active" id="step-1">
+
+    <!-- ШАГ 1 -->
+    <div class="container" id="step-1">
         <div class="big-emoji">🐈🐾</div>
         <h1 id="welcome-title">Привет! ✨</h1>
         <p>Я официально приглашаю тебя на свидание! Сходим развеяться и круто провести время? 🥰</p>
@@ -51,6 +116,8 @@
             <button class="btn-no" id="run-btn" onmouseover="runAway(event)" onclick="runAway(event)" ontouchstart="runAway(event)">Нет</button>
         </div>
     </div>
+
+    <!-- ШАГ 2 -->
     <div class="container hidden" id="step-2">
         <div class="big-emoji">📅🐱</div>
         <h1>Супер! Выбираем время 📅</h1>
@@ -61,74 +128,156 @@
         </div>
         <button class="btn-yes" onclick="saveDateTime()">Далее ✨</button>
     </div>
+
+    <!-- ШАГ 3 -->
     <div class="container hidden" id="step-3">
-        <div class="big-emoji">🎁🐈‍⬛</div>
-        <h1>Пара деталей... ✨</h1>
-        <h2>What to eat? 🍕</h2>
-        <div class="options-grid">
-            <div class="card-item food-card" onclick="selectFood(this, 'Суши / Роллы 🍣')"><div class="hint-text">Палочки уже наготове! 🥢</div><div class="item-emoji">🍣</div><div class="item-title">Суши</div></div>
-            <div class="card-item food-card" onclick="selectFood(this, 'Пицца 🍕')"><div class="hint-text">Сырное безумие! 🧀</div><div class="item-emoji">🍕</div><div class="item-title">Пицца</div></div>
-            <div class="card-item food-card" onclick="selectFood(this, 'Кофе \'Оскар\' ☕')"><div class="hint-text">Уютная атмосфера кофе ☕</div><div class="item-emoji">☕</div><div class="item-title">Кофе "Оскар"</div></div>
-            <div class="card-item food-card" onclick="selectFood(this, 'Свой вариант')"><div class="hint-text">Ого, заинтриговала! Укажи ниже 😉</div><div class="item-emoji">✍️</div><div class="item-title">Свой вариант</div></div>
+        <div class="big-emoji">🍕🐈‍⬛</div>
+        <h1>И самое вкусное... 🍕</h1>
+        <p>Что мы будем кушать или куда заглянем?</p>
+        <div class="food-options">
+            <div class="food-card" onclick="selectFood(this, 'Суши / Роллы 🍣')">
+                <div class="food-emoji">🍣</div><div class="food-title">Суши</div>
+            </div>
+            <div class="food-card" onclick="selectFood(this, 'Пицца 🍕')">
+                <div class="food-emoji">🍕</div><div class="food-title">Пицца</div>
+            </div>
+            <div class="food-card" onclick="selectFood(this, 'Кофе \'Оскар\' ☕')">
+                <div class="food-emoji">☕</div><div class="food-title">Кофе "Оскар"</div>
+            </div>
+            <div class="food-card" onclick="selectFood(this, 'Свой вариант')">
+                <div class="food-emoji">✍️</div><div class="food-title">Свой вариант</div>
+            </div>
         </div>
         <input type="text" id="custom-food" class="custom-food-input hidden" placeholder="Напиши, что ты хочешь...">
-        <h2>What to wear? 💍</h2>
-        <div class="options-grid">
-            <div class="card-item jewelry-card" onclick="selectJewelry(this, 'Кольцо 💍', 'Укажи размер кольца:')"><div class="hint-text">Будет блестеть идеально! 💍</div><div class="item-emoji">💍</div><div class="item-title">Кольцо</div></div>
-            <div class="card-item jewelry-card" onclick="selectJewelry(this, 'Браслет 📿', 'Укажи обхват запястья (см):')"><div class="hint-text">Элегантное решение ✨</div><div class="item-emoji">📿</div><div class="item-title">Браслет</div></div>
-            <div class="card-item jewelry-card" onclick="selectJewelry(this, 'Колье 💎', 'Укажи длину цепочки (см):')"><div class="hint-text">Подчеркнет твою красоту 😍</div><div class="item-emoji">💎</div><div class="item-title">Колье</div></div>
-            <div class="card-item jewelry-card" onclick="selectJewelry(this, 'Никакие / Другое 🤫', '')"><div class="hint-text">Оставим это в секрете... 🤫</div><div class="item-emoji">🤫</div><div class="item-title">Другое</div></div>
-        </div>
-        <div id="jewelry-input-box" class="hidden"><p id="jewelry-prompt-text" style="font-size: 13px; text-align: left;"></p><input type="text" id="jewelry-size-value" placeholder="Введи значение..."></div>
-        <h2>What flowers? 🌷</h2>
-        <div class="options-grid">
-            <div class="card-item flower-card" onclick="selectFlower(this, 'Пионы 🌸')"><div class="hint-text">Нежность в каждом лепестке 🌸</div><div class="item-emoji">🌸</div><div class="item-title">Пионы</div></div>
-            <div class="card-item flower-card" onclick="selectFlower(this, 'Розы 🌹')"><div class="hint-text">Вечная классика любви 🌹</div><div class="item-emoji">🌹</div><div class="item-title">Розы</div></div>
-            <div class="card-item flower-card" onclick="selectFlower(this, 'Ромашки 🌼')"><div class="hint-text">Мило и безумно искренне 🌼</div><div class="item-emoji">🌼</div><div class="item-title">Ромашки</div></div>
-            <div class="card-item flower-card" onclick="selectFlower(this, 'Свой вариант')"><div class="hint-text">Расскажи, какие твои любимые? 🥰</div><div class="item-emoji">✍️</div><div class="item-title">Свой вариант</div></div>
-        </div>
-        <input type="text" id="custom-flower" class="hidden" placeholder="Напиши свои любимые цветы...">
-        <h2>Dress code 👗</h2>
-        <div class="options-grid">
-            <div class="card-item dress-card" onclick="selectDress(this, 'Вечерний / Элегантный ✨')"><div class="hint-text">Будешь блистать ярче звезд! 💃</div><div class="item-emoji">✨</div><div class="item-title">Вечерний</div></div>
-            <div class="card-item dress-card" onclick="selectDress(this, 'Повседневный / Комфортный 👟')"><div class="hint-text">Удобство и уютные прогулки 👟</div><div class="item-emoji">👟</div><div class="item-title">Комфортный</div></div>
-        </div>
-        <button class="btn-yes" style="margin-top: 30px;" onclick="finalizeOrder()">Готово! 🥰</button>
+        <button class="btn-yes" style="margin-top: 15px;" onclick="finalizeOrder()">Готово! 🥰</button>
     </div>
-    <div class="container" id="step-4" style="display:none;">
+
+    <!-- ШАГ 4 -->
+    <div class="container hidden" id="step-4">
         <div class="big-emoji">😻❤️🎉</div>
         <h1>Всё сохранено! 📝</h1>
-        <p>Твои пожелания бережно доставлены. Выбери любое идеальное место на Яндекс.Картах, а я подстроюсь! ✨</p>
-        <a href="https://yandex.ru" target="_blank" class="btn-map">📍 Выбрать место встречи</a>
+        <p>Твои пожелания бережно доставлены. Скоро я свяжусь с тобой, чтобы подтвердить детали встречи! 𓍢ִ໋🌷͙֒</p>
     </div>
-    <script>
-        const urlParams = new URLSearchParams(window.location.search); const guestName = urlParams.get('name') || ''; let selectedFoodType = ''; let selectedJewelryType = ''; let selectedFlowerType = ''; let selectedDressType = ''; let chosenDate = ''; let chosenTime = ''; let isPlaying = false;
-        if (guestName) { document.getElementById('welcome-title').innerText = `${guestName}, привет! ✨`; }
-        fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: guestName || 'Кто-то' }) }).catch(err => console.error(err));
-        setInterval(() => { const heart = document.createElement('div'); heart.classList.add('heart-fall'); heart.innerText = ['❤️','💖','💝','💕'][Math.floor(Math.random()*4)]; heart.style.left = Math.random() * 100 + 'vw'; heart.style.animationDuration = Math.random() * 3 + 3 + 's'; heart.style.fontSize = Math.random() * 15 + 15 + 'px'; document.body.appendChild(heart); setTimeout(() => heart.remove(), 6000); }, 400);
-        function goStep(step) { document.querySelectorAll('.container').forEach(c => { c.classList.add('hidden'); c.classList.remove('active'); }); const currentContainer = document.getElementById(`step-${step}`); currentContainer.classList.remove('hidden'); setTimeout(() => currentContainer.classList.add('active'), 50); }
-        function toggleMusic() { const music = document.getElementById('bg-music'); const musicBtn = document.getElementById('music-btn'); if (isPlaying) { music.pause(); musicBtn.innerText = '🔇'; isPlaying = false; } else { music.play(); musicBtn.innerText = '🔊'; isPlaying = true; } }
-        function saveDateTime() { const dateInput = document.getElementById('visit-date').value; const timeInput = document.getElementById('visit-time').value; if (!dateInput || !timeInput) { alert('Пожалуйста, выбери дату и время встречи! 🐾'); return; } chosenDate = dateInput; chosenTime = timeInput; goStep(3); }
-        function selectFood(element, type) { document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected')); element.classList.add('selected'); selectedFoodType = type; const customInput = document.getElementById('custom-food'); if (type === 'Свой вариант') { customInput.classList.remove('hidden').focus(); } else { customInput.classList.add('hidden'); } }
-        function selectJewelry(element, type, promptText) { document.querySelectorAll('.jewelry-card').forEach(c => c.classList.remove('selected')); element.classList.add('selected'); selectedJewelryType = type; const inputBox = document.getElementById('jewelry-input-box'); if (promptText) { document.getElementById('jewelry-prompt-text').innerText = promptText; inputBox.classList.remove('hidden'); document.getElementById('jewelry-size-value').focus(); } else { inputBox.classList.add('hidden'); } }
-        function selectFlower(element, type) { document.querySelectorAll('.flower-card').forEach(c => c.classList.remove('selected')); element.classList.add('selected'); selectedFlowerType = type; const customInput = document.getElementById('custom-flower'); if (type === 'Свой вариант') { customInput.classList.remove('hidden').focus(); } else { customInput.classList.add('hidden'); } }
-        function selectDress(element, type) { document.querySelectorAll('.dress-card').forEach(c => c.classList.remove('selected')); element.classList.add('selected'); selectedDressType = type; }
-        function finalizeOrder() {
-            if (!selectedFoodType || !selectedJewelryType || !selectedFlowerType || !selectedDressType) { alert('Пожалуйста, заполни все блоки анкеты! 🌸'); return; }
-            let finalFood = selectedFoodType; if (selectedFoodType === 'Свой вариант') { finalFood = `Свой вариант: "${document.getElementById('custom-food').value.trim()}"`; }
-            let finalJewelry = selectedJewelryType; if (selectedJewelryType !== 'Никакие / Другое 🤫') { finalJewelry = `${selectedJewelryType} (Размер: ${document.getElementById('jewelry-size-value').value.trim()})`; }
-            let finalFlower = selectedFlowerType; if (selectedFlowerType === 'Свой вариант') { finalFlower = `Свой вариант: "${document.getElementById('custom-flower').value.trim()}"`; }
-            document.getElementById('step-3').classList.add('hidden'); document.getElementById('step-3').classList.remove('active'); const s4 = document.getElementById('step-4'); s4.style.display = 'block'; setTimeout(() => s4.classList.add('active'), 50);
-            const duration = 3000; const end = Date.now() + duration; (function frame() { confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } }); confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } }); if (Date.now() < end) { requestAnimationFrame(frame); } }());
-            
-            // Включаем музыку автоматически при успешном завершении первого шага
-            const music = document.getElementById('bg-music');
-            document.getElementById('music-btn').classList.remove('hidden');
-            music.play().then(() => { isPlaying = true; }).catch(e => console.log(e));
 
-            fetch('/api/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: guestName || 'Кто-то', answer: `Согласилась!\n📅 Дата: ${chosenDate}\n⏰ Время: ${chosenTime}\n🍕 Еда: ${finalFood}\n🎁 Украшение: ${finalJewelry}\n🌷 Цветы: ${finalFlower}\n👗 СТИЛЬ: ${selectedDressType}` }) }).catch(err => console.error(err));
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('name') || '';
+        
+        let selectedFoodType = '';
+        let chosenDate = '';
+        let chosenTime = '';
+        let isPlaying = false;
+
+        if (guestName) {
+            document.getElementById('welcome-title').innerText = `${guestName}, привет! ✨`;
         }
-        function runAway(event) { if (event) { event.preventDefault(); event.stopPropagation(); } const btn = document.getElementById('run-btn'); let randomX = Math.floor(Math.random() * (window.innerWidth - btn.offsetWidth - 40)) + 20; let randomY = Math.floor(Math.random() * (window.innerHeight - btn.offsetHeight - 40)) + 20; btn.style.position = 'fixed'; btn.style.left = randomX + 'px'; btn.style.top = randomY + 'px'; }
+
+        fetch('/api/visit', { 
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: guestName || 'Кто-то' })
+        }).catch(err => console.error(err));
+
+        function goStep(step) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            if (step === 2) {
+                const music = document.getElementById('bg-music');
+                const musicBtn = document.getElementById('music-btn');
+                
+                musicBtn.classList.remove('hidden');
+                music.play()
+                    .then(() => { isPlaying = true; })
+                    .catch(err => console.log("Браузер заблокировал звук:", err));
+            }
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-btn');
+            
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = '🔇';
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.innerText = '🔊';
+                isPlaying = true;
+            }
+        }
+
+        function saveDateTime() {
+            const dateInput = document.getElementById('visit-date').value;
+            const timeInput = document.getElementById('visit-time').value;
+            
+            if (!dateInput || !timeInput) {
+                alert('Пожалуйста, выбери дату и время встречи! 🐾');
+                return;
+            }
+            chosenDate = dateInput;
+            chosenTime = timeInput;
+            goStep(3);
+        }
+
+        function selectFood(element, type) {
+            document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedFoodType = type;
+
+            const customInput = document.getElementById('custom-food');
+            if (type === 'Свой вариант') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+            }
+        }
+
+        function finalizeOrder() {
+            if (!selectedFoodType) {
+                alert('Выбери, пожалуйста, угощение! 🍕');
+                return;
+            }
+
+            let finalFood = selectedFoodType;
+            if (selectedFoodType === 'Свой вариант') {
+                const customText = document.getElementById('custom-food').value.trim();
+                if (!customText) {
+                    alert('Раз уж выбрала свой вариант, напиши его в поле ниже! 😉');
+                    return;
+                }
+                finalFood = `Свой вариант: "${customText}"`;
+            }
+
+            goStep(4);
+
+            fetch('/api/answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    name: guestName || 'Кто-то', 
+                    answer: `Согласилась!\n📅 Дата: ${chosenDate}\n⏰ Время: ${chosenTime}\n🍕 Еда: ${finalFood}` 
+                })
+            }).catch(err => console.error(err));
+        }
+
+        function runAway(event) {
+            // Предотвращаем стандартное действие клика / тача, чтобы не нажать кнопку
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            const btn = document.getElementById('run-btn');
+            let randomX = Math.floor(Math.random() * (window.innerWidth - btn.offsetWidth - 40)) + 20;
+            let randomY = Math.floor(Math.random() * (window.innerHeight - btn.offsetHeight - 40)) + 20;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
     </script>
 </body>
 </html>
